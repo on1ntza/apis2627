@@ -1,0 +1,82 @@
+const express = require('express');
+const router = express.Router();
+
+const maquina = require('../maquina.json');
+
+
+router.get("/nombre",f_nombre);
+
+router.get("/inventario",f_inventario);
+
+router.get("/pagos",f_mPago);
+
+router.get("/monedas", f_monedas);
+
+router.post("/inventario", f_nuevoProducto);
+
+router.patch("/pagos/:modoPago", f_modifHabilitado );
+
+router.delete("/inventario/", f_eliminarProducto );
+
+function f_nombre(req, res) {
+    console.log("--Nombre--" + maquina.Nombre);
+    res.status(200).json({"Nombre": maquina.Nombre});
+}
+
+function f_inventario(req, res) {
+    console.log("--Inventario--");
+    res.status(200).json(maquina.inventario);
+}
+
+function f_mPago(req, res) {
+    console.log("--Pago--");
+
+    let pagos = maquina.Configuracion.pago;
+    let pagosH = {};
+
+    for (let key in pagos) {
+        if (pagos[key].habilitado) {
+            pagosH[key] = pagos[key];
+        }
+    }
+
+    res.status(200).json(pagosH);
+}
+const fs = require('fs');
+
+function f_monedas(req, res) {
+    if(maquina.Configuracion.pago.efectivo.habilitado){
+        res.status(200).json({monedas:maquina.Configuracion.pago.efectivo.monedas});
+    }else{
+        res.status(200).json({mensaje:"Efectivo no habilitado."});
+    }
+
+}
+
+function f_nuevoProducto(req, res) {
+    let nuevoProducto = req.body;
+    console.log(nuevoProducto);
+    maquina.inventario.push(nuevoProducto);
+    res.status(200).json({mensaje:"Producto añadido."});
+}
+
+function  f_modifHabilitado(req, res) {
+    let pagoS = req.params.modoPago;
+    let habilitadoS = req.body.habilitado;
+    //console.log(pagoS + ": " + habilitadoS);
+    maquina.Configuracion.pago[pagoS].habilitado = habilitadoS;
+    res.status(200).json({mensaje:"Pago modificado"});
+}
+
+function  f_eliminarProducto(req, res) {
+    let codigo = req.body.codigo;
+    for (let i in maquina.inventario) {
+        if(maquina.inventario[i].producto.codigo == codigo){
+            maquina.inventario.splice(i, 1);
+        }
+    }
+    res.status(200).json({mensaje:"Eliminado"});
+}
+
+
+module.exports = router;

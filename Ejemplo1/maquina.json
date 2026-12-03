@@ -1,0 +1,65 @@
+{
+  "Identificador": "VM-001",
+  "Nombre": "Expendedora Planta 2.",
+  "Ubicacion": "Edificio A, Planta 2.",
+  "Estado": "operativa",
+  "Configuracion": {
+    "ultima_actualizacion": "2026-11-26T13:02:00Z",
+    "pago": {
+      "efectivo": {
+        "habilitado": true,
+        "monedas": [
+          0.05,
+          0.1,
+          0.2,
+          0.5,
+          1,
+          2
+        ],
+        "billetes": [
+          5,
+          10,
+          20
+        ]
+      },
+      "tarjeta": {
+        "habilitado": false
+      },
+      "contactless": {
+        "habilitado": false
+      }
+    }
+  },
+  "inventario": [
+    {
+      "producto": {
+        "codigo": "P-101",
+        "nombre": "Agua mineral 500 ml",
+        "categoria": "bebidas",
+        "precio": 1.2
+      },
+      "stock_actual": 12,
+      "stock_max": 20
+    },
+    {
+      "producto": {
+        "codigo": "P-102",
+        "nombre": "Refresco de cola 330 ml",
+        "categoria": "bebidas",
+        "precio": 1.8
+      },
+      "stock_actual": 3,
+      "stock_max": 15
+    },
+    {
+      "producto": {
+        "codigo": "P-201",
+        "nombre": "Barrita de chocolate",
+        "categoria": "snack",
+        "precio": 1.5
+      },
+      "stock_actual": 0,
+      "stock_max": 25
+    }
+  ]
+}
