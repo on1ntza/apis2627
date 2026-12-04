@@ -1,13 +1,17 @@
 services:
   - type: web
-    name: apis2627
-    runtime: node
+    plan: free
+    name: django-app
+    runtime: python
     repo: https://github.com/on1ntza/apis2627
-    rootDir: Ejemplo1
-
-    buildCommand: npm install
-    startCommand: npm start
-
+    buildCommand: './build.sh'
+    startCommand: 'python -m gunicorn mysite.asgi:application -k uvicorn.workers.UvicornWorker'
     envVars:
-      - key: NODE_ENV
-        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: django-app-db
+          property: connectionString
+
+databases:
+  - name: django-app-db
+    plan: free
