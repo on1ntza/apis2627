@@ -1,1 +1,3 @@
 # App configuration example
+app_name: "Ejemplo1"
+version: 1.0
