@@ -5,13 +5,3 @@ services:
     runtime: python
     repo: https://github.com/on1ntza/apis2627
     buildCommand: './build.sh'
-    startCommand: 'python -m gunicorn mysite.asgi:application -k uvicorn.workers.UvicornWorker'
-    envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: django-app-db
-          property: connectionString
-
-databases:
-  - name: django-app-db
-    plan: free
