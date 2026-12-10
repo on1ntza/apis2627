@@ -12,5 +12,8 @@ app.listen(port, () => {
 app.use(express.json()); // Este middleware le dice a Express que debe interpretar automáticamente el cuerpo de las solicitudes en formato JSON.
 app.use(cors());
 
+// Servir archivos estáticos
+app.use(express.static('vista'));
+
 app.use("/productos",rutaProductos);
 app.use("/maquina",rutaMaquina);
