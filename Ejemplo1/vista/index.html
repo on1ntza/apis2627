@@ -31,10 +31,16 @@
         }
 
 
+        function mostrarNombre(nombre) {
+            document.getElementById("nombre").innerHTML = nombre;
+        }
+
         async function init() {
             try {
                 const nombre = await obtenerNombre();
                 let productos = await obtenerInventario();
+
+                mostrarNombre(nombre);
 
             console.log(productos);
 
@@ -46,6 +52,6 @@
     </script>
 </head>
 <body>
-
+    <h3 id="nombre"></h3>
 </body>
 </html>
