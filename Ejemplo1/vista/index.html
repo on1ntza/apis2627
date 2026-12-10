@@ -35,14 +35,21 @@
             document.getElementById("nombre").innerHTML = nombre;
         }
 
+        function mostrarProductos(inventario) {
+            const html = inventario.map(item =>
+                `${item.producto.codigo} ${item.producto.nombre}<hr>`
+            ).join("");
+
+            document.getElementById("productos").innerHTML = html;
+        }
+
         async function init() {
             try {
-                const nombre = await obtenerNombre();
+                const {Nombre} = await obtenerNombre();
                 let productos = await obtenerInventario();
 
-                mostrarNombre(nombre);
-
-            console.log(productos);
+                mostrarNombre(Nombre);
+                mostrarProductos(productos);
 
             } catch (error) {
                 console.error("Error al obtener el nombre:", error);
@@ -53,5 +60,6 @@
 </head>
 <body>
     <h3 id="nombre"></h3>
+    <div id="productos"></div>
 </body>
 </html>
