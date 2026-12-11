@@ -19,3 +19,13 @@ export async function obtenerPagos() {
 
     return response.json();
 }
+
+export async function obtenerProductos() {
+    const response = await fetch(`${API_URL}/maquina/inventario`);
+
+    if (!response.ok) {
+        throw new Error("No se pudieron obtener los métodos de pago");
+    }
+
+    return response.json();
+}

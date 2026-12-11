@@ -5,19 +5,22 @@ import "./App.css";
 function App() {
     const [nombre, setNombre] = useState("");
     const [pagos, setPagos] = useState(null);
+    const [productos, setProductos] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
     useEffect(() => {
         async function cargarDatos() {
             try {
-                const [datosNombre, datosPagos] = await Promise.all([
+                const [datosNombre, datosPagos, datosProductos] = await Promise.all([
                     obtenerNombre(),
                     obtenerPagos(),
+                    obtenerProductos()
                 ]);
 
                 setNombre(datosNombre.Nombre);
                 setPagos(datosPagos);
+                setProductos(datosProductos);
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -72,6 +75,9 @@ function App() {
                         ? "Contactless habilitado"
                         : "Contactless no habilitado"}
                 </h3>
+            </section>
+            <section>
+                {productos[0].producto.Nombre}
             </section>
         </main>
     );
