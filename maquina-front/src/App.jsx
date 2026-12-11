@@ -77,13 +77,24 @@ function App() {
                 </h3>
             </section>
             <section>
+                <table>
+                    <thead>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Stock</th>
+                    </thead>
+                    <tbody>
                 {productos.map((producto) => (
-                    <div>
-                        <h3>{producto.producto.nombre}</h3>
-                        <h4>{producto.producto.precio}€</h4>
-                        <button type="submit">Comprar</button>
-                    </div>
+                    <tr>
+                        <td>{producto.producto.nombre}</td>
+                        <td>{producto.producto.precio}€</td>
+                        <td>{producto.producto.categoria}</td>
+                        <td>{producto.stock_actual}</td>
+                    </tr>
                 )) }
+                    </tbody>
+                </table>
             </section>
         </main>
     );
