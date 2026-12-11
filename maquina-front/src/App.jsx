@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { obtenerNombre, obtenerPagos } from "./api";
+import { obtenerNombre, obtenerPagos, obtenerProductos } from "./api";
 import "./App.css";
 
 function App() {
