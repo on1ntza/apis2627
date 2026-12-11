@@ -10,7 +10,7 @@
             mostrarNombre(nombre.Nombre);
 
             const metodos = await obtenerMetodosPago();
-            mostrarMetosPago(metodos);
+            mostrarMetodosPago(metodos);
         }
         async function obtenerNombre() {
             const response = await fetch(
@@ -32,7 +32,7 @@
             document.getElementById("nombre").innerHTML = nombre;
         }
 
-        function mostrarMetosPago(metodos) {
+        function mostrarMetodosPago(metodos) {
             console.log(metodos);
             if (!metodos.efectivo) {
                 document.getElementById("metodosPago").innerHTML +="<h3>Efectivo no habilitado</h3>";
