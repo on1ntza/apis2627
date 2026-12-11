@@ -13,7 +13,7 @@ app.use(express.json()); // Este middleware le dice a Express que debe interpret
 app.use(cors());
 
 // Servir archivos estáticos
-app.use(express.static('vista'));
+app.use(express.static('Vista'));
 
 app.use("/productos",rutaProductos);
 app.use("/maquina",rutaMaquina);

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Máquina</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", init);
+        async function init() {
+            const nombre = await obtenerNombre();
+            mostrarNombre(nombre.Nombre);
+
+            const metodos = await obtenerMetodosPago();
+            mostrarMetosPago(metodos);
+        }
+        async function obtenerNombre() {
+            const response = await fetch(
+                "https://apis2627.onrender.com/maquina/nombre"
+            );
+            return await response.json();
+        }
+
+        async function obtenerMetodosPago() {
+            const response = await fetch(
+                "https://apis2627.onrender.com/maquina/pagos"
+            );
+            return await response.json();
+        }
+
+        function mostrarNombre(nombre) {
+            //llegar al elemento donde queremos mostrar
+            //escribir mediante innerHTML/innerText
+            document.getElementById("nombre").innerHTML = nombre;
+        }
+
+        function mostrarMetosPago(metodos) {
+            console.log(metodos);
+            if (!metodos.efectivo) {
+                document.getElementById("metodosPago").innerHTML +="<h3>Efectivo no habilitado</h3>";
+            }else   {
+                let monedas = metodos.efectivo.monedas;
+                let billetes = metodos.efectivo.billetes;
+
+                console.log(monedas);
+                console.log(billetes);
+
+                let listaMonedas = "<ul>";
+                monedas.forEach(moneda => {
+                    listaMonedas += "<li>" + moneda + "€</li>";
+                });
+                listaMonedas += "</ul>";
+
+                let listaBilletes = "<ul>";
+                billetes.forEach(billete => {
+                    listaBilletes += "<li>" + billete + "€</li>";
+                });
+                listaBilletes += "</ul>";
+
+                document.getElementById("metodosPago").innerHTML += "<h3>Efectivo</h3><h4>Monedas</h4>" + listaMonedas +"<h4>Billetes</h4>" + listaBilletes;
+            }
+            if (!metodos.tarjeta){
+                document.getElementById("metodosPago").innerHTML +="<h3>Tarjeta no habilitada</h3>";
+
+            }else {
+                document.getElementById("metodosPago").innerHTML +="<h3>Tarjeta</h3>";
+            }
+            if (!metodos.contactless){
+                document.getElementById("metodosPago").innerHTML +="<h3>Contactless no habilitada</h3>";
+
+            }else {
+                document.getElementById("metodosPago").innerHTML +="<h3>Contactless</h3>";
+            }
+        }
+
+
+    </script>
+</head>
+<body>
+    <h3 id="nombre"></h3>
+    <div id="metodosPago"></div>
+    <div id="productos"></div>
+</body>
+</html>
