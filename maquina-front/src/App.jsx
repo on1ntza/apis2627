@@ -77,7 +77,7 @@ function App() {
                 </h3>
             </section>
             <section>
-                {productos[0].producto.Nombre}
+                {productos[0].producto.nombre }
             </section>
         </main>
     );
