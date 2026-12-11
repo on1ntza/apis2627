@@ -77,7 +77,13 @@ function App() {
                 </h3>
             </section>
             <section>
-                {productos[0].producto.nombre }
+                {productos.map((producto) => (
+                    <div>
+                        <h3>{producto.producto.nombre}</h3>
+                        <h4>{producto.producto.precio}€</h4>
+                        <button type="submit">Comprar</button>
+                    </div>
+                )) }
             </section>
         </main>
     );
