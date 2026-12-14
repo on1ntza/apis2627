@@ -29,3 +29,21 @@ export async function obtenerProductos() {
 
     return response.json();
 }
+
+export async function modificarPago(modoPago, habilitado) {
+    const response = await fetch(`${API_URL}/maquina/pagos/${modoPago}`,{
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            // Add authorization if your API requires it:
+            // 'Authorization': 'Bearer YOUR_TOKEN'
+        },
+        body: JSON.stringify({ habilitado: habilitado }),
+    });
+
+    if (!response.ok) {
+        throw new Error("No se pudieron obtener los métodos de pago");
+    }
+
+    return response.json();
+}

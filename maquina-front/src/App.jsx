@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { obtenerNombre, obtenerPagos, obtenerProductos } from "./api";
+import { obtenerNombre, obtenerPagos, obtenerProductos, modificarPago } from "./api";
 import "./App.css";
 
 function App() {
@@ -31,6 +31,16 @@ function App() {
         cargarDatos();
     }, []);
 
+    async function cambiarPago(modoPago, nuevoEstado) {
+        try {
+            await modificarPago(modoPago, nuevoEstado);
+            const pagosActualizados = await obtenerPagos();
+            setPagos(pagosActualizados);
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
     if (cargando) {
         return <p>Cargando datos de la máquina...</p>;
     }
@@ -45,10 +55,12 @@ function App() {
 
             <section>
                 <h2>Métodos de pago</h2>
-
                 {pagos.efectivo ? (
                     <>
-                        <h3>Efectivo</h3>
+                        <h3>Efectivo habilitado</h3>
+                        <button onClick={() => cambiarPago("efectivo", false)}>
+                            Deshabilitar efectivo
+                        </button>
 
                         <h4>Monedas</h4>
                         <ul>
@@ -65,16 +77,47 @@ function App() {
                         </ul>
                     </>
                 ) : (
-                    <h3>Efectivo no habilitado</h3>
+                    <>
+                        <h3>Efectivo no habilitado</h3>
+
+                        <button onClick={() => cambiarPago("efectivo", true)}>
+                            Habilitar efectivo
+                        </button>
+                    </>
+                )}
+                {pagos.tarjeta ? (
+                    <>
+                        <h3>Tajeta habilitada</h3>
+                        <button onClick={() => cambiarPago("tarjeta", false)}>
+                            Deshabilitar tarjeta
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <h3>Tajeta no habilitada</h3>
+
+                        <button onClick={() => cambiarPago("tarjeta", true)}>
+                            Habilitar tarjeta
+                        </button>
+                    </>
                 )}
 
-                <h3>{pagos.tarjeta ? "Tarjeta habilitada" : "Tarjeta no habilitada"}</h3>
+                {pagos.contactless ? (
+                    <>
+                        <h3>Contactless habilitada</h3>
+                        <button onClick={() => cambiarPago("contactless", false)}>
+                            Deshabilitar contactless
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <h3>Contactless no habilitada</h3>
 
-                <h3>
-                    {pagos.contactless
-                        ? "Contactless habilitado"
-                        : "Contactless no habilitado"}
-                </h3>
+                        <button onClick={() => cambiarPago("contactless", true)}>
+                            Habilitar contactless
+                        </button>
+                    </>
+                )}
             </section>
             <section>
                 <table>
