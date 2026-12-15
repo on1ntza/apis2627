@@ -109,7 +109,7 @@ function f_modifProducto(req, res) {
                 producto.stock_actual+=Number(cantidad);
             }
             if (precio){
-                producto.producto.precio+=Number(precio).toFixed(2);
+                producto.producto.precio+=Number((precio)).toFixed(2);
             }
 
         }
