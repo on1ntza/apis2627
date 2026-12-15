@@ -10,6 +10,12 @@ router.get("/inventario",f_inventario);
 
 router.get("/pagos",f_mPago);
 
+
+
+router.get("/pagos/:modoPago",f_habilitado);
+
+
+
 router.get("/monedas", f_monedas);
 
 router.post("/inventario", f_nuevoProducto);
@@ -42,6 +48,15 @@ function f_mPago(req, res) {
 
     res.status(200).json(pagosH);
 }
+
+function f_habilitado() {
+    let pagoS = req.params.modoPago;
+
+    let habilitado = maquina.Configuracion.pago.pagoS.habilitado;
+
+    res.status(200).json({habilitado:habilitado});
+}
+
 const fs = require('fs');
 
 function f_monedas(req, res) {
