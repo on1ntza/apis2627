@@ -202,21 +202,23 @@ function App() {
                     </td>
                     <td>
                         <button
-                            onClick={async () => {
-                                await nuevoProducto(
-                                    formProducto.codigo,
-                                    formProducto.nombre,
-                                    formProducto.categoria,
-                                    Number(formProducto.precio),
-                                    Number(formProducto.stock),
-                                    Number(formProducto.stockMax)
-                                );
-                                // Limpiar las cajas después de añadir
-                                setFormProducto({ codigo: "", nombre: "", categoria: "", precio: "", stock: "", stockMax: "" });
-                                // Recargar la tabla de productos
-                                const productosActualizados = await obtenerProductos();
-                                setProductos(productosActualizados);
-                            }}
+                            onClick={
+                                async () => {
+                                    await nuevoProducto(
+                                        formProducto.codigo,
+                                        formProducto.nombre,
+                                        formProducto.categoria,
+                                        Number(formProducto.precio),
+                                        Number(formProducto.stock),
+                                        Number(formProducto.stockMax)
+                                    );
+                                    // Limpiar las cajas después de añadir
+                                    setFormProducto({ codigo: "", nombre: "", categoria: "", precio: "", stock: "", stockMax: "" });
+                                    // Recargar la tabla de productos
+                                    const productosActualizados = await obtenerProductos();
+                                    setProductos(productosActualizados);
+                                }
+                            }
                         >
                             Añadir nuevo producto
                         </button>
