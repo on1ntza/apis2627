@@ -20,35 +20,7 @@ const formularioVacio = {
 };
 
 
-async function masCantidad(e) {
-    e.preventDefault();
-    try {
-        setError("");
 
-        await modificarCantidad(producto, 1);
-
-        const productoActualizados = await obtenerProductos();
-        setProductos(productoActualizados);
-
-    } catch (err) {
-        setError(err.message);
-    }
-}
-
-async function menosCantidad(e) {
-    e.preventDefault();
-    try {
-        setError("");
-
-        await modificarCantidad(producto, -1);
-
-        const productoActualizados = await obtenerProductos();
-        setProductos(productoActualizados);
-
-    } catch (err) {
-        setError(err.message);
-    }
-}
 
 function App() {
 
@@ -97,6 +69,31 @@ function App() {
 
             const pagosActualizados = await obtenerPagos();
             setPagos(pagosActualizados);
+
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
+    async function masCantidad(producto) {
+        try {
+            await modificarCantidad(producto, 1);
+
+            const productoActualizados = await obtenerProductos();
+            setProductos(productoActualizados);
+
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
+    async function menosCantidad(producto) {
+        try {
+
+            await modificarCantidad(producto, -1);
+
+            const productoActualizados = await obtenerProductos();
+            setProductos(productoActualizados);
 
         } catch (err) {
             setError(err.message);
@@ -257,10 +254,10 @@ function App() {
                                 <td>{producto.producto.categoria}</td>
                                 <td>{producto.producto.precio} €</td>
                                 <td>
-                                    <button onClick={menosCantidad} type="submit" disabled={guardando}>
+                                    <button onClick={()=>menosCantidad(producto.producto.codigo)} type="button" disabled={guardando}>
                                         {guardando ? "Guardando..." : "-"}
                                     </button>{producto.stock_actual}
-                                    <button onClick={masCantidad} type="submit" disabled={guardando}>
+                                    <button onClick={()=>masCantidad(producto.producto.codigo)} type="button" disabled={guardando}>
                                     {guardando ? "Guardando..." : "+"}
                                 </button>
                                 </td>
