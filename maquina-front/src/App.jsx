@@ -283,7 +283,7 @@ function App() {
                                     </button>
                                     {producto.producto.precio} €
                                     <button onClick={()=>masPrecio(producto.producto.codigo)} type="button" disabled={guardando}>
-                                        {guardando ? "Guardando..." : "-"}
+                                        {guardando ? "Guardando..." : "+"}
                                     </button>
                                 </td>
                                 <td>

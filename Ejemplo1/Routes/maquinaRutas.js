@@ -106,10 +106,10 @@ function f_modifProducto(req, res) {
     maquina.inventario.map((producto) => {
         if (producto.producto.codigo==idProducto){
             if (cantidad){
-                producto.stock_actual+=cantidad;
+                producto.stock_actual+=Number(cantidad);
             }
             if (precio){
-                producto.producto.precio+=precio;
+                producto.producto.precio+=Number((precio + 0.1).toFixed(2));
             }
 
         }
