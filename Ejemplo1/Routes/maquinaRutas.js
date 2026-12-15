@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-const maquina = require('../maquina.json');
+const maquina2 = require('../maquina.json');
+const maquina = require({"Nombre": "Onintza"});
 
 
 router.get("/nombre",f_nombre);
