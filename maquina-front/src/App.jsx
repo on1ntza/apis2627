@@ -5,6 +5,7 @@ import {
     obtenerProductos,
     modificarPago,
     modificarCantidad,
+    modificarPrecio,
     anadirProducto
 } from "./api";
 
@@ -78,6 +79,30 @@ function App() {
     async function masCantidad(producto) {
         try {
             await modificarCantidad(producto, 1);
+
+            const productoActualizados = await obtenerProductos();
+            setProductos(productoActualizados);
+
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
+    async function masPrecio(producto) {
+        try {
+            await modificarPrecio(producto, 0.1);
+
+            const productoActualizados = await obtenerProductos();
+            setProductos(productoActualizados);
+
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
+    async function menosPrecio(producto) {
+        try {
+            await modificarPrecio(producto, -0.1);
 
             const productoActualizados = await obtenerProductos();
             setProductos(productoActualizados);
@@ -252,7 +277,15 @@ function App() {
                                 <td>{producto.producto.codigo}</td>
                                 <td>{producto.producto.nombre}</td>
                                 <td>{producto.producto.categoria}</td>
-                                <td>{producto.producto.precio} €</td>
+                                <td>
+                                    <button onClick={()=>menosPrecio(producto.producto.codigo)} type="button" disabled={guardando}>
+                                        {guardando ? "Guardando..." : "-"}
+                                    </button>
+                                    {producto.producto.precio} €
+                                    <button onClick={()=>masPrecio(producto.producto.codigo)} type="button" disabled={guardando}>
+                                        {guardando ? "Guardando..." : "-"}
+                                    </button>
+                                </td>
                                 <td>
                                     <button onClick={()=>menosCantidad(producto.producto.codigo)} type="button" disabled={guardando}>
                                         {guardando ? "Guardando..." : "-"}
