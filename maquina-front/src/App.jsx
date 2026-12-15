@@ -35,6 +35,21 @@ async function masCantidad(e) {
     }
 }
 
+async function menosCantidad(e) {
+    e.preventDefault();
+    try {
+        setError("");
+
+        await modificarCantidad(producto, -1);
+
+        const productoActualizados = await obtenerProductos();
+        setProductos(productoActualizados);
+
+    } catch (err) {
+        setError(err.message);
+    }
+}
+
 function App() {
 
     const [nombre, setNombre] = useState("");
@@ -242,9 +257,12 @@ function App() {
                                 <td>{producto.producto.categoria}</td>
                                 <td>{producto.producto.precio} €</td>
                                 <td>
-                                    <button onClick={masCantidad} type="submit" disabled={guardando}>
-                                        {guardando ? "Guardando..." : "Añadir producto"}
+                                    <button onClick={menosCantidad} type="submit" disabled={guardando}>
+                                        {guardando ? "Guardando..." : "-"}
                                     </button>{producto.stock_actual}
+                                    <button onClick={masCantidad} type="submit" disabled={guardando}>
+                                    {guardando ? "Guardando..." : "+"}
+                                </button>
                                 </td>
                             </tr>
                         ))}
