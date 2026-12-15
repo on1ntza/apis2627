@@ -137,10 +137,12 @@ function App() {
             <section>
                 <table>
                     <thead>
-                        <th>Nombre</th>
-                        <th>Precio</th>
-                        <th>Categoría</th>
-                        <th>Stock</th>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Categoría</th>
+                            <th>Stock</th>
+                        </tr>
                     </thead>
                     <tbody>
                 {productos.map((producto) => (
