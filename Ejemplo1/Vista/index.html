@@ -8,6 +8,11 @@
         document.addEventListener("DOMContentLoaded", init);
 
 
+       async function pagos() {
+            const metodos = await obtenerMetodosPago();
+            mostrarMetosPago(metodos);
+            await habilitado();
+        }
 
         async function init() {
 
@@ -15,12 +20,17 @@
             const nombre = await obtenerNombre();
             mostrarNombre(nombre.Nombre);
 
-            const metodos = await obtenerMetodosPago();
-            mostrarMetosPago(metodos);
+            await pagos();
 
             document.getElementById("activo").addEventListener("change", activarDesactivar);
-            document.getElementById("metodo").addEventListener("select", obtenerHabilitado);
+            document.getElementById("metodo").addEventListener("change", habilitado);
         }
+
+        async function habilitado() {
+            const habilitado = await obtenerHabilitado();
+            document.getElementById("activo").checked = habilitado.habilitado;
+        }
+
         async function obtenerNombre() {
             const response = await fetch(
                 "https://apis2627.onrender.com/maquina/nombre"
@@ -31,6 +41,7 @@
         async function obtenerHabilitado() {
             let metodo=document.getElementById("metodo").value;
 
+            console.log(metodo);
             const response = await fetch(
                 `https://apis2627.onrender.com/maquina/pagos/${metodo}`
             );
@@ -52,7 +63,9 @@
                 body: JSON.stringify({habilitado:activo})
             });
 
-            console.log(respuesta);
+            console.log(await respuesta.json());
+
+            await pagos();
 
         }
 
@@ -70,7 +83,9 @@
         }
 
         function mostrarMetosPago(metodos) {
-            console.log(metodos);
+
+            document.getElementById("metodosPago").innerHTML = "";
+           console.log(metodos);
             if (!metodos.efectivo) {
                 document.getElementById("metodosPago").innerHTML +="<h3>Efectivo no habilitado</h3>";
             }else   {
@@ -116,20 +131,22 @@
 </head>
 <body>
     <h3 id="nombre"></h3>
-    <div id="metodosPago">
-        <div>
-            <form action="">
-                <select name="metodo" id="metodo">
-                    <option value="efectivo">Efectivo</option>
-                    <option value="tarjeta">Tarjeta</option>
-                    <option value="contactless">Contactless</option>
-                </select>
-                <br>
-                <br>
-                <input type="checkbox" id="activo">Activo
 
-            </form>
-        </div>
+    <div>
+        <form action="">
+            <select name="metodo" id="metodo">
+                <option value="efectivo">Efectivo</option>
+                <option value="tarjeta">Tarjeta</option>
+                <option value="contactless">Contactless</option>
+            </select>
+            <br>
+            <br>
+            <input type="checkbox" id="activo">Activo
+
+        </form>
+    </div>
+    <div id="metodosPago">
+
     </div>
     <div id="productos"></div>
 </body>
