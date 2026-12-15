@@ -4,6 +4,7 @@ import {
     obtenerPagos,
     obtenerProductos,
     modificarPago,
+    modificarCantidad,
     anadirProducto
 } from "./api";
 
@@ -17,6 +18,22 @@ const formularioVacio = {
     stock: "",
     stockMax: ""
 };
+
+
+async function masCantidad(e) {
+    e.preventDefault();
+    try {
+        setError("");
+
+        await modificarCantidad(producto, 1);
+
+        const productoActualizados = await obtenerProductos();
+        setProductos(productoActualizados);
+
+    } catch (err) {
+        setError(err.message);
+    }
+}
 
 function App() {
 
@@ -224,7 +241,11 @@ function App() {
                                 <td>{producto.producto.nombre}</td>
                                 <td>{producto.producto.categoria}</td>
                                 <td>{producto.producto.precio} €</td>
-                                <td>{producto.stock_actual}</td>
+                                <td>
+                                    <button onClick={masCantidad} type="submit" disabled={guardando}>
+                                        {guardando ? "Guardando..." : "Añadir producto"}
+                                    </button>{producto.stock_actual}
+                                </td>
                             </tr>
                         ))}
                         </tbody>

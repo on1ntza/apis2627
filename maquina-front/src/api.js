@@ -47,6 +47,24 @@ export async function modificarPago(modoPago, habilitado) {
 
     return response.json();
 }
+//todo
+export async function modificarCantidad(producto, cantidad) {
+    const response = await fetch(`${API_URL}/maquina/inventario/${producto}`,{
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            // Add authorization if your API requires it:
+            // 'Authorization': 'Bearer YOUR_TOKEN'
+        },
+        body: JSON.stringify({cantidad: cantidad }),
+    });
+
+    if (!response.ok) {
+        throw new Error("No se pudieron obtener los métodos de pago");
+    }
+
+    return response.json();
+}
 
 export async function anadirProducto(codigo, nombre, categoria, precio, stock, stockMax) {
     const response = await fetch(`${API_URL}/maquina/inventario`,{
@@ -69,7 +87,7 @@ export async function anadirProducto(codigo, nombre, categoria, precio, stock, s
     });
 
     if (!response.ok) {
-        throw new Error("No se pudieron obtener los métodos de pago");
+        throw new Error("No se pudo añadir el producto");
     }
 
     return response.json();
