@@ -49,10 +49,23 @@ function f_mPago(req, res) {
     res.status(200).json(pagosH);
 }
 
-function f_habilitado() {
+function f_habilitado(req, res) {
     let pagoS = req.params.modoPago;
+    let habilitado = false;
+    switch (pagoS) {
+        case "efectivo":
+            habilitado = maquina.Configuracion.pago.efectivo.habilitado;
+            break;
+        case "tarjeta":
+            habilitado = maquina.Configuracion.pago.tarjeta.habilitado;
+            break;
+        case "contactless":
+            habilitado = maquina.Configuracion.pago.contactless.habilitado;
+            break;
+        default:
+            habilitado = false;
+    }
 
-    let habilitado = maquina.Configuracion.pago.pagoS.habilitado;
 
     res.status(200).json({habilitado:habilitado});
 }

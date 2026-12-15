@@ -4,19 +4,56 @@
     <meta charset="UTF-8">
     <title>Máquina</title>
     <script>
+
         document.addEventListener("DOMContentLoaded", init);
+
+
+
         async function init() {
+
+
             const nombre = await obtenerNombre();
             mostrarNombre(nombre.Nombre);
 
             const metodos = await obtenerMetodosPago();
             mostrarMetosPago(metodos);
+
+            document.getElementById("activo").addEventListener("change", activarDesactivar);
+            document.getElementById("metodo").addEventListener("select", obtenerHabilitado);
         }
         async function obtenerNombre() {
             const response = await fetch(
                 "https://apis2627.onrender.com/maquina/nombre"
             );
             return await response.json();
+        }
+
+        async function obtenerHabilitado() {
+            let metodo=document.getElementById("metodo").value;
+
+            const response = await fetch(
+                `https://apis2627.onrender.com/maquina/pagos/${metodo}`
+            );
+            return await response.json();
+        }
+
+        async function activarDesactivar() {
+            console.log("----DesactivarDesactivar---");
+
+
+            let metodo = document.getElementById("metodo").value;
+            let activo = document.getElementById("activo").checked;
+
+            let respuesta = await fetch(`https://apis2627.onrender.com/maquina/pagos/${metodo}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({habilitado:activo})
+            });
+
+            console.log(respuesta);
+
         }
 
         async function obtenerMetodosPago() {
@@ -72,11 +109,28 @@
         }
 
 
+
+
+
     </script>
 </head>
 <body>
     <h3 id="nombre"></h3>
-    <div id="metodosPago"></div>
+    <div id="metodosPago">
+        <div>
+            <form action="">
+                <select name="metodo" id="metodo">
+                    <option value="efectivo">Efectivo</option>
+                    <option value="tarjeta">Tarjeta</option>
+                    <option value="contactless">Contactless</option>
+                </select>
+                <br>
+                <br>
+                <input type="checkbox" id="activo">Activo
+
+            </form>
+        </div>
+    </div>
     <div id="productos"></div>
 </body>
 </html>
