@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <title>Máquina</title>
     <script>
-
         document.addEventListener("DOMContentLoaded", init);
-
-
        async function pagos() {
             const metodos = await obtenerMetodosPago();
             mostrarMetosPago(metodos);
@@ -15,7 +12,6 @@
         }
 
         async function init() {
-
 
             const nombre = await obtenerNombre();
             mostrarNombre(nombre.Nombre);
