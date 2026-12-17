@@ -22,6 +22,10 @@ router.post("/inventario", f_nuevoProducto);
 
 router.patch("/pagos/:modoPago", f_modifHabilitado );
 
+
+
+router.patch("/inventario/:producto", f_modifProducto );
+
 router.delete("/inventario/", f_eliminarProducto );
 
 function f_nombre(req, res) {
@@ -95,6 +99,29 @@ function  f_modifHabilitado(req, res) {
     maquina.Configuracion.pago[pagoS].habilitado = habilitadoS;
     res.status(200).json({mensaje:"Pago modificado"});
 }
+
+function f_modifProducto(req, res) {
+    let idProducto = req.params.producto;
+    let {cantidad,precio} = req.body;
+    maquina.inventario.map((producto) => {
+        if (producto.producto.codigo==idProducto){
+            if (cantidad){
+                producto.stock_actual+=Number(cantidad);
+            }
+            if (precio) {
+                let precioant = Number(producto.producto.precio);
+
+                let nuevoPrecio = precioant + Number(precio);
+
+                producto.producto.precio = nuevoPrecio.toFixed(2);
+            }
+
+        }
+    });
+    // maquina.Configuracion.pago[pagoS].habilitado = habilitadoS;
+    res.status(200).json({mensaje:"Stock actualizado"});
+}
+
 
 function  f_eliminarProducto(req, res) {
     let codigo = req.body.codigo;
