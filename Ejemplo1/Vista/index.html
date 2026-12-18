@@ -6,7 +6,8 @@
     <script>
         document.addEventListener("DOMContentLoaded", init);
        async function pagos() {
-            const metodos = await obtenerMetodosPago();
+           console.log("pagos");
+           const metodos = await obtenerMetodosPago();
             mostrarMetosPago(metodos);
         }
 
@@ -65,7 +66,7 @@
                 body: JSON.stringify({habilitado: habilitado})
             });
 
-
+            await pagos();
             return await response.json();
 
 
