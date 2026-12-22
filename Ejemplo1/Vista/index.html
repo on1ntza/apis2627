@@ -112,10 +112,10 @@
                    codigo: codigo,
                    nombre: nombre,
                    categoria: categoria,
-                   precio: precio,
+                   precio: parseFloat(precio),
                },
-               stock_actual:stock,
-               stock_max:stockMax,
+               stock_actual:parseInt(stock),
+               stock_max:parseInt(stockMax),
            };
 
            const response = await fetch("https://apis2627.onrender.com/maquina/inventario", {
