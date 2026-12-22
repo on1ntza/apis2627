@@ -41,7 +41,7 @@
                     <th>Stock Actual</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="filas">
                 ${filas}
             </tbody>
         </table>
@@ -93,6 +93,54 @@
             document.getElementById("enableContactless").addEventListener("change", async () => {
                 await habilitarDeshabilitar("contactless",document.getElementById("enableContactless").checked);
             });
+
+            document.getElementById("formulario").addEventListener("submit",  anadirProducto)
+        }
+
+        async function anadirProducto(e) {
+            e.preventDefault();
+
+           let codigo = document.getElementById("txtCodigo").value;
+           let nombre = document.getElementById("txtNombre").value;
+           let categoria = document.getElementById("txtCategoria").value;
+           let precio = document.getElementById("txtPrecio").value;
+           let stock = document.getElementById("txtStock").value;
+           let stockMax = document.getElementById("txtStockMax").value;
+
+           let objProducto = {
+               producto:{
+                   codigo: codigo,
+                   nombre: nombre,
+                   categoria: categoria,
+                   precio: precio,
+               },
+               stock_actual:stock,
+               stock_max:stockMax,
+           };
+
+           const response = await fetch("https://apis2627.onrender.com/maquina/inventario", {
+               method: "POST",
+               headers: {
+                   "Content-Type": "application/json"
+               },
+               body: JSON.stringify(objProducto)
+           });
+
+
+
+           const respuesta  = await response.json();
+
+           if (respuesta.mensaje === "Producto añadido.") {
+                let fila = "<tr>" +
+                                "<td>"+codigo+"</td>" +
+                                "<td>"+nombre+"</td>" +
+                                "<td>"+stock+"</td>" +
+                            "</tr>";
+                document.getElementById("filas").innerHTML += fila;
+           }
+
+
+
         }
 
 
@@ -210,8 +258,27 @@
     <div>
         <div id="productos">
         </div>
-        <form action="">
-
+        <br>
+        <form action="" id="formulario">
+            <label>Código<input type="text" id="txtCodigo" name="codigo"></label>
+            <br>
+            <br>
+            <label>Nombre<input type="text" id="txtNombre" name="nombre"></label>
+            <br>
+            <br>
+            <label>Categoría<input type="text" id="txtCategoria" name="categoria"></label>
+            <br>
+            <br>
+            <label>Precio<input type="text" id="txtPrecio" name="precio"></label>
+            <br>
+            <br>
+            <label>Stock<input type="text" id="txtStock" name="stock"></label>
+            <br>
+            <br>
+            <label>Stock máximo<input type="text" id="txtStockMax" name="stockMax"></label>
+            <br>
+            <br>
+            <input type="submit" id="btnAnadir" value="Añadir producto">
         </form>
     </div>
 </body>
